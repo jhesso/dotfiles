@@ -4,11 +4,11 @@ export PATH="$PATH:/Users/jhesso/.docker/bin"
 
 switch (uname)
     case Darwin
-
         # Homebrew (puts /opt/homebrew/bin first in PATH, e.g. so tmux plugins get Bash 5)
         if test -x /opt/homebrew/bin/brew
             /opt/homebrew/bin/brew shellenv | source
         end
+
         # Random wallpaper from ~/Pictures/wallpapers (symlinks allowed) on every screen
         function wallpaper
             # resolve symlinks: macOS can ignore a wallpaper given as a link
@@ -22,6 +22,25 @@ switch (uname)
             echo "wallpaper: $img"
             osascript -e "tell application \"System Events\" to tell every desktop to set picture to POSIX file \"$img\""
         end
+
+        # Run apila_asset backend tests
+        function run-tests --description 'Run apila_asset backend tests'
+            pushd ~/dev/apila_asset/backend/apilahub
+            ~/dev/apila_asset/backend/venv/bin/python manage.py test --keepdb --parallel auto $argv
+            set -l result $status
+            popd
+            return $result
+        end
+
+        # Run apila_asset backend tests on a fresh database (takes a lot longer so only run when needed)
+        function run-tests-fresh --description 'apila_asset backend tests on a newly built test DB'
+            pushd ~/dev/apila_asset/backend/apilahub
+            ~/dev/apila_asset/backend/venv/bin/python manage.py test --noinput --parallel auto $argv
+            set -l result $status
+            popd
+            return $result
+        end
+
     case Linux
         set -gx SSH_AUTH_SOCK $XDG_RUNTIME_DIR/ssh-agent.socket
 end
