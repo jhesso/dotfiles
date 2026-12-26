@@ -36,7 +36,7 @@ local fileManager = "thunar"
 
 local browser = "zen-browser"
 
-local editor = "zed"
+local editor = "zeditor"
 
 local ipc = "noctalia msg "
 
@@ -205,9 +205,9 @@ hl.bind(mainMod .. " + " .. "F", hl.dsp.window.fullscreen())
 
 --bind		=	$mainMod, L, exec, swaylock
 
-hl.bind(mainMod .. " + " .. "W", hl.dsp.exec_cmd("zen-browser"))
+hl.bind(mainMod .. " + " .. "W", hl.dsp.exec_cmd(browser))
 
-hl.bind(mainMod .. " + " .. "T", hl.dsp.exec_cmd("zed"))
+hl.bind(mainMod .. " + " .. "T", hl.dsp.exec_cmd(editor))
 
 hl.bind(mainMod .. " + " .. "P", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
 
