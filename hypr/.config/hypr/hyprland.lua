@@ -50,12 +50,6 @@ local ipc = "noctalia msg "
 
 --###############################################################################
 
---monitor			=	HDMI-A-1,1920x1080,0x0,1,transform,1
-
---monitor			=	DP-2,1920x1080@280,1080x400,1
-
---monitor             =	DP-2,2560x1440@239.97,0x0,1
-
 hl.monitor({
 	output = "DP-2",
 	mode = "highres",
@@ -78,44 +72,6 @@ hl.monitor({
 	scale = 1,
 })
 
---monitor				=	HDMI-A-1,disable
-
---monitor				=	HDMI-A-1,1920x1080@144,-1920x0,1
-
---###############################################################################
-
---                                                                              #
-
---                               	 STARTUP                       		   	   #
-
---                                                                              #
-
---###############################################################################
-
---exec-once	=	systemctl --user start hyprpolkitagent
-
---exec-once	=	waybar
-
---exec-once	=	/home/jhesso/.config/hypr/scripts/autostart
-
---exec-once	=	flameshot
-
---exec-once	=	hyprpaper
-
---exec-once	=	wl-paste --type text --watch cliphist store
-
---exec-once	=	wl-paste --type image --watch cliphist store
-
---exec-once   =   hyprpm reload
-
---exec-once	=	playerctld daemon
-
---exec-once	=	dunst
-
---exec-once	=	sleep 10 && nvibrant 0 0 0 0 0 0 0
-
---exec-once	=	sleep 10 && $browser
-
 --###############################################################################
 
 --                                                                              #
@@ -126,11 +82,9 @@ hl.monitor({
 
 --###############################################################################
 
+hl.env("XCURSOR_THEME", "BreezeX-RosePine-Linux")
+
 hl.env("XCURSOR_SIZE", 24)
-
-hl.env("WLR_NO_HARDWARE_CURSORS", 1)
-
---env		=	RANGER_LOAD_DEFAULT_RC=false
 
 hl.env("HYPRCURSOR_THEME", "rose-pine-hyprcursor")
 
@@ -141,28 +95,6 @@ hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 hl.env("HYPRSHOT_DIR", "/home/jhesso/Pictures/screenshots")
 
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
-
---env	=	XDG_SESSION_TYPE,wayland
-
---env	=	LIBVA_DRIVER_NAME,nvidia
-
---env	=	GBM_BACKEND,nvidia-drm
-
---env	=	__GLX_VENDOR_LIBRARY_NAME,nvidia
-
---env	=	QT_QPA_PLATFORM=wayland
-
---hl.config({
---	input = {
---		kb_layout = { "us", "fi" },
---		follow_mouse = 1,
---		touchpad = {
---			natural_scroll = false,
---		},
---		sensitivity = -0.25,
---		accel_profile = "flat",
---	},
---})
 
 hl.config({
 	input = {
@@ -183,47 +115,37 @@ hl.config({
 
 --###############################################################################
 
-hl.bind(mainMod .. " + " .. "Q", hl.dsp.exec_cmd("ghostty"))
+hl.bind(mainMod .. " + " .. "Q", hl.dsp.exec_cmd(terminal))
 
 hl.bind(mainMod .. " + " .. "C", hl.dsp.window.close())
 
 hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "M", hl.dsp.exit())
 
-hl.bind(mainMod .. " + " .. "E", hl.dsp.exec_cmd("thunar"))
+hl.bind(mainMod .. " + " .. "E", hl.dsp.exec_cmd(fileManager))
 
 hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "F", hl.dsp.window.float())
 
 hl.bind(mainMod .. " + " .. "F", hl.dsp.window.fullscreen())
 
---bind		=	$mainMod, R, exec, rofi -show drun
-
---bind		=	$mainMod, P, exec, hyprshot -m region
-
---bind		=	$mainMod, J, togglesplit
-
---bind		=	$mainMod, V, exec, cliphist list | rofi -dmenu | cliphist decode | wl-copy
-
---bind		=	$mainMod, L, exec, swaylock
-
 hl.bind(mainMod .. " + " .. "W", hl.dsp.exec_cmd(browser))
 
 hl.bind(mainMod .. " + " .. "T", hl.dsp.exec_cmd(editor))
 
-hl.bind(mainMod .. " + " .. "P", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
+hl.bind(mainMod .. " + " .. "P", hl.dsp.exec_cmd(ipc .. "screenshot-region"))
 
 -- noctalia shell binds
 
 hl.bind(mainMod .. " + " .. "R", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
 
-hl.bind(mainMod .. " + " .. "S", hl.dsp.exec_cmd("qs -c noctalia-shell ipc call controlCenter toggle"))
+hl.bind(mainMod .. " + " .. "S", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
 
-hl.bind(mainMod .. " + " .. "comma", hl.dsp.exec_cmd("qs -c noctalia-shell ipc call settings toggle"))
+hl.bind(mainMod .. " + " .. "comma", hl.dsp.exec_cmd(ipc .. "settings-toggle"))
 
-hl.bind(mainMod .. " + " .. "V", hl.dsp.exec_cmd("qs -c noctalia-shell ipc call launcher clipboard toggle"))
+hl.bind(mainMod .. " + " .. "V", hl.dsp.exec_cmd(ipc .. "panel-toggle clipboard"))
 
-hl.bind(mainMod .. " + " .. "L", hl.dsp.exec_cmd("qs -c noctalia-shell ipc call lockScreen lock"))
+hl.bind(mainMod .. " + " .. "L", hl.dsp.exec_cmd(ipc .. "session lock"))
 
-hl.bind("CONTROL + M", hl.dsp.exec_cmd("qs -c noctalia-shell ipc call volume muteInput"))
+hl.bind("CONTROL + M", hl.dsp.exec_cmd(ipc .. "mic-mute"))
 
 -- Move focus with mainMod + arrow keys
 
@@ -244,40 +166,6 @@ hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "right", hl.dsp.window.move({ di
 hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "up", hl.dsp.window.move({ direction = "up" }))
 
 hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "down", hl.dsp.window.move({ direction = "down" }))
-
--- ── Resize tiled splits with Super+Ctrl+Arrows ───────────────────────────────
-
--- Up / Down – vertical split
-
---bind = SUPER+CTRL, UP, splitratio, -0.05   # move shared border up
-
---bind = SUPER+CTRL, DOWN, splitratio,  0.05   # move shared border down
-
--- Left / Right – horizontal split
-
---bind = SUPER+CTRL, LEFT, splitratio, -0.05   # move shared border left
-
---bind = SUPER+CTRL, RIGHT, splitratio,  0.05   # move shared border right
-
--- Super+Ctrl+Arrows → smart splitratio (5 % steps)
-
---bind = SUPER+CTRL, UP,    exec,    ~/.local/bin/tiled-smart-splitratio.sh up -0.05
-
---bind = SUPER+CTRL, DOWN,  exec,    ~/.local/bin/tiled-smart-splitratio.sh down 0.05
-
---bind = SUPER+CTRL, LEFT,  exec,    ~/.local/bin/tiled-smart-splitratio.sh left -0.05
-
---bind = SUPER+CTRL, RIGHT, exec,    ~/.local/bin/tiled-smart-splitratio.sh right 0.05
-
--- Optional “fast” variant with SHIFT (15 % steps)
-
---bind = SUPER+CTRL+SHIFT, UP,    exec,    ~/.local/bin/tiled-smart-splitratio.sh up -0.15
-
---bind = SUPER+CTRL+SHIFT, DOWN,  exec,    ~/.local/bin/tiled-smart-splitratio.sh down 0.15
-
---bind = SUPER+CTRL+SHIFT, LEFT,  exec,    ~/.local/bin/tiled-smart-splitratio.sh left -0.15
-
---bind = SUPER+CTRL+SHIFT, RIGHT, exec,    ~/.local/bin/tiled-smart-splitratio.sh right 0.15
 
 -- Switch workspaces with mainMod + [0-9]
 
@@ -337,41 +225,29 @@ hl.bind(mainMod .. " + " .. "mouse:273", hl.dsp.window.resize(), { mouse = true 
 
 -- Mediakey functionality
 
---bindel = , XF86AudioRaiseVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+
-
---bindel = , XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
-
---bindl = , XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
-
---bindl = , XF86AudioPlay, exec, playerctl play-pause
-
---bindl = , XF86AudioPrev, exec, playerctl previous
-
---bindl = , XF86AudioNext, exec, playerctl next
-
 hl.bind(
 	"XF86AudioRaiseVolume",
-	hl.dsp.exec_cmd("qs -c noctalia-shell ipc call volume increase"),
+	hl.dsp.exec_cmd(ipc .. "volume-up"),
 	{ repeating = true, locked = true }
 )
 
 hl.bind(
 	"XF86AudioLowerVolume",
-	hl.dsp.exec_cmd("qs -c noctalia-shell ipc call volume decrease"),
+	hl.dsp.exec_cmd(ipc .. "volume-down"),
 	{ repeating = true, locked = true }
 )
 
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("qs -c noctalia-shell ipc call volume muteOutput"), { locked = true })
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd(ipc .. "volume-mute"), { locked = true })
 
 hl.bind(
 	"XF86MonBrightnessUp",
-	hl.dsp.exec_cmd("qs -c noctalia-shell ipc call brightness increase"),
+	hl.dsp.exec_cmd(ipc .. "brightness-up"),
 	{ repeating = true, locked = true }
 )
 
 hl.bind(
 	"XF86MonBrightnessDown",
-	hl.dsp.exec_cmd("qs -c noctalia-shell ipc call brightness decrease"),
+	hl.dsp.exec_cmd(ipc .. "brightness-down"),
 	{ repeating = true, locked = true }
 )
 
@@ -424,8 +300,6 @@ hl.workspace_rule({
 	default = true,
 })
 
---workspace   =   10, monitor:HDMI-A-1, persistent:true, default:true
-
 --###############################################################################
 
 --                                                                              #
@@ -444,12 +318,17 @@ hl.window_rule({
 	workspace = "10 silent",
 })
 
---windowrule = workspace 10 silent, match:class Spotify
-
 hl.window_rule({
 	name = "workspace_9_silent_226",
 	match = {
 		class = "Cider",
+	},
+	workspace = "9 silent",
+})
+
+hl.window_rule({
+	name = "workspace_9_silent_tidal",
+	match = {
 		class = "tidal-hifi",
 	},
 	workspace = "9 silent",
@@ -575,50 +454,12 @@ hl.layer_rule({
 
 --                                                                              #
 
---                               	HACKS                       		   	   #
+--                               	STARTUP                     		   	   #
 
 --                                                                              #
 
 --###############################################################################
 
--- Workaround for wrong wpaperd texture on vertical screen
-
--- https://github.com/hyprwm/Hyprland/issues/9408#issuecomment-2661608482
-
---render {
-
---     expand_undersized_textures = false
-
---}
-
---# Try to make sure that games are opened on the main monitor and not on the second monitor.
-
---exec-once=xrandr --output [DP-2] --primary
-
---plugin {
-
---    csgo-vulkan-fix {
-
---        res_w = 1440
-
---        res_h = 1080
-
---        # NOT a regex! This is a string and has to exactly match initial_class
-
---		#class = cs2
-
---		class = steam_app_2073850
-
---        # Whether to fix the mouse position. A select few apps might be wonky with this.
-
---        fix_mouse = true
-
---    }
-
---}
-
--- source = /home/jhesso/.config/hypr/noctalia/noctalia-colors.conf -> requires manual conversion
--- local noctalia_colors = require("noctalia.noctalia_colors")
 -- TODO: convert /home/jhesso/.config/hypr/noctalia/noctalia-colors.conf to .lua and use require()
 
 -- Autostart
@@ -627,7 +468,6 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("thunar --daemon")
 	hl.exec_cmd("sleep 2 && protonvpn-app")
 	hl.exec_cmd("sleep 10 && vesktop")
-	--    hl.exec_cmd("sleep 10 && cider")
 	hl.exec_cmd("sleep 10 && tidal-hifi")
 	hl.exec_cmd("sleep 10 && steam")
 end)
